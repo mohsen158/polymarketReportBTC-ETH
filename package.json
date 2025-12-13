@@ -1,0 +1,27 @@
+{
+  "name": "polymarket-btc-eth-reporter",
+  "version": "1.0.0",
+  "description": "Automated Polymarket BTC/ETH market report generator with AI analysis",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node src/index.js",
+    "trigger": "node src/triggerReport.js"
+  },
+  "keywords": [
+    "polymarket",
+    "btc",
+    "eth",
+    "telegram",
+    "ai",
+    "reports"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^16.3.1",
+    "node-cron": "^3.0.3",
+    "node-telegram-bot-api": "^0.64.0",
+    "axios": "^1.6.2"
+  }
+}
