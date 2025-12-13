@@ -124,7 +124,7 @@ class AIService {
       );
 
       const duration = ((Date.now() - startTime) / 1000).toFixed(2);
-      
+      console.log(response.data);
       if (response.data && response.data.response) {
         const responseLength = response.data.response.length;
         console.log(`✅ AI: Response received in ${duration}s`);
