@@ -96,19 +96,19 @@ class AIService {
         prompt: prompt,
         format: "json",
         stream: false,
-        // options: {
-        //   temperature: 0.7,
-        //   top_p: 0.9,
-        //   top_k: 40,
-        //   num_predict: 200000 // Dynamic based on prompt length
-        // }
+        options: {
+          temperature: 0.7,
+          top_p: 0.9,
+          top_k: 40,
+          num_predict: 200000 // Dynamic based on prompt length
+        }
       };
 
       console.log(`🤖 AI: Sending request to Ollama...`);
-      // console.log(`   - Model: ${this.model}`);
-      // console.log(`   - Prompt length: ${prompt.length} characters (~${estimatedPromptTokens} tokens)`);
-      // console.log(`   - Max tokens: ${maxTokens} (estimated prompt: ${estimatedPromptTokens} + 1000 buffer)`);
-      // console.log(`   - Temperature: ${requestBody.options.temperature}`);
+      console.log(`   - Model: ${this.model}`);
+      console.log(`   - Prompt length: ${prompt.length} characters (~${estimatedPromptTokens} tokens)`);
+      console.log(`   - Max tokens: ${maxTokens} (estimated prompt: ${estimatedPromptTokens} + 1000 buffer)`);
+      console.log(`   - Temperature: ${requestBody.options.temperature}`);
       
       const response = await axios.post(
         `${this.ollamaUrl}/api/generate`,
