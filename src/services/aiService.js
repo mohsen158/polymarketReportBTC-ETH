@@ -89,7 +89,7 @@ class AIService {
       // Rough estimate: 1 token ≈ 4 characters, so 10k chars ≈ 2500 tokens
       // We want to generate a report that's at least as long as the input
       const estimatedPromptTokens = Math.ceil(prompt.length / 4);
-      const maxTokens = Math.max(3000, estimatedPromptTokens + 1000); // At least 3000, or prompt tokens + 1000
+      const maxTokens = Math.max(3000, Math.min(estimatedPromptTokens + 1000, 8000)); // At least 3000, max 8000 tokens
       
       const requestBody = {
         model: this.model,
@@ -100,14 +100,14 @@ class AIService {
           temperature: 0.7,
           top_p: 0.9,
           top_k: 40,
-          num_predict: 200000 // Dynamic based on prompt length
+          num_predict: maxTokens // Use calculated maxTokens instead of hardcoded 200000
         }
       };
 
       console.log(`🤖 AI: Sending request to Ollama...`);
       console.log(`   - Model: ${this.model}`);
       console.log(`   - Prompt length: ${prompt.length} characters (~${estimatedPromptTokens} tokens)`);
-      console.log(`   - Max tokens: ${maxTokens} (estimated prompt: ${estimatedPromptTokens} + 1000 buffer)`);
+      console.log(`   - Max tokens (num_predict): ${maxTokens} (estimated prompt: ${estimatedPromptTokens} + buffer, capped at 8000)`);
       console.log(`   - Temperature: ${requestBody.options.temperature}`);
       
       const response = await axios.post(
