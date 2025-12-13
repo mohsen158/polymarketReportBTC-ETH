@@ -105,10 +105,10 @@ class AIService {
       };
 
       console.log(`🤖 AI: Sending request to Ollama...`);
-      console.log(`   - Model: ${this.model}`);
-      console.log(`   - Prompt length: ${prompt.length} characters (~${estimatedPromptTokens} tokens)`);
-      console.log(`   - Max tokens: ${maxTokens} (estimated prompt: ${estimatedPromptTokens} + 1000 buffer)`);
-      console.log(`   - Temperature: ${requestBody.options.temperature}`);
+      // console.log(`   - Model: ${this.model}`);
+      // console.log(`   - Prompt length: ${prompt.length} characters (~${estimatedPromptTokens} tokens)`);
+      // console.log(`   - Max tokens: ${maxTokens} (estimated prompt: ${estimatedPromptTokens} + 1000 buffer)`);
+      // console.log(`   - Temperature: ${requestBody.options.temperature}`);
       
       const response = await axios.post(
         `${this.ollamaUrl}/api/generate`,
