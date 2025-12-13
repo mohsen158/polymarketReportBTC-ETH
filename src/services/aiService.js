@@ -96,12 +96,12 @@ class AIService {
         prompt: prompt,
         format: "json",
         stream: false,
-        options: {
-          temperature: 0.7,
-          top_p: 0.9,
-          top_k: 40,
-          num_predict: 200000 // Dynamic based on prompt length
-        }
+        // options: {
+        //   temperature: 0.7,
+        //   top_p: 0.9,
+        //   top_k: 40,
+        //   num_predict: 200000 // Dynamic based on prompt length
+        // }
       };
 
       console.log(`🤖 AI: Sending request to Ollama...`);
