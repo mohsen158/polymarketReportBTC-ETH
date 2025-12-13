@@ -94,6 +94,7 @@ class AIService {
       const requestBody = {
         model: this.model,
         prompt: prompt,
+        format: "json",
         stream: false,
         options: {
           temperature: 0.7,
