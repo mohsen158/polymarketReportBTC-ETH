@@ -85,11 +85,15 @@ class AIService {
       await this.ensureModel();
       console.log(`✅ AI: Model ${this.model} is ready`);
 
-      // Calculate appropriate max tokens based on prompt length
+      // Calculate appropriate max tokens based on prompt length and context window
       // Rough estimate: 1 token ≈ 4 characters, so 10k chars ≈ 2500 tokens
-      // We want to generate a report that's at least as long as the input
+      // Model context window is 4096 tokens (includes both prompt + generated tokens)
       const estimatedPromptTokens = Math.ceil(prompt.length / 4);
-      const maxTokens = Math.max(3000, Math.min(estimatedPromptTokens + 1000, 8000)); // At least 3000, max 8000 tokens
+      const contextWindow = 4096; // Model's context window size
+      const buffer = 100; // Safety buffer
+      // Calculate max tokens: context window - prompt tokens - buffer
+      // Ensure at least 1000 tokens for output, but never exceed context window
+      const maxTokens = Math.max(1000, Math.min(contextWindow - estimatedPromptTokens - buffer, 3000));
       
       const requestBody = {
         model: this.model,
@@ -107,7 +111,8 @@ class AIService {
       console.log(`🤖 AI: Sending request to Ollama...`);
       console.log(`   - Model: ${this.model}`);
       console.log(`   - Prompt length: ${prompt.length} characters (~${estimatedPromptTokens} tokens)`);
-      console.log(`   - Max tokens (num_predict): ${maxTokens} (estimated prompt: ${estimatedPromptTokens} + buffer, capped at 8000)`);
+      console.log(`   - Context window: ${contextWindow} tokens`);
+      console.log(`   - Max tokens (num_predict): ${maxTokens} (context: ${contextWindow} - prompt: ${estimatedPromptTokens} - buffer: ${buffer})`);
       console.log(`   - Temperature: ${requestBody.options.temperature}`);
       
       const response = await axios.post(
