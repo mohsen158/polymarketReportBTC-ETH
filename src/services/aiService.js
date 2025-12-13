@@ -101,10 +101,14 @@ class AIService {
         format: "json",
         stream: false,
         options: {
-          temperature: 0.7,
+          temperature: 0.5, // Lower temperature for faster, more deterministic generation
           top_p: 0.9,
           top_k: 40,
-          num_predict: maxTokens // Use calculated maxTokens instead of hardcoded 200000
+          num_predict: maxTokens,
+          num_thread: 8, // Use more CPU threads for faster inference
+          numa: false, // Disable NUMA for better performance in containers
+          use_mmap: true, // Use memory mapping for faster model loading
+          use_mlock: false // Don't lock memory (can cause issues in containers)
         }
       };
 
@@ -113,7 +117,8 @@ class AIService {
       console.log(`   - Prompt length: ${prompt.length} characters (~${estimatedPromptTokens} tokens)`);
       console.log(`   - Context window: ${contextWindow} tokens`);
       console.log(`   - Max tokens (num_predict): ${maxTokens} (context: ${contextWindow} - prompt: ${estimatedPromptTokens} - buffer: ${buffer})`);
-      console.log(`   - Temperature: ${requestBody.options.temperature}`);
+      console.log(`   - Temperature: ${requestBody.options.temperature} (lower = faster)`);
+      console.log(`   - CPU threads: ${requestBody.options.num_thread}`);
       
       const response = await axios.post(
         `${this.ollamaUrl}/api/generate`,
@@ -124,7 +129,7 @@ class AIService {
       );
 
       const duration = ((Date.now() - startTime) / 1000).toFixed(2);
-      console.log(response.data);
+      
       if (response.data && response.data.response) {
         const responseLength = response.data.response.length;
         console.log(`✅ AI: Response received in ${duration}s`);
